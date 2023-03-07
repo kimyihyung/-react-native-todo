@@ -15,12 +15,12 @@ const DATA = [
 
 export default function App() {
   const [text, setText] = React.useState("");
-  const [data, setDate] = React.useState(DATA);
+  const [data, setData] = React.useState(DATA);
 
   const handleDelete = (timestamp) => {
     const res = data.filter((item) => item.timestamp !== timestamp);
+    console.log(res);
     setData([...res]);
-    // "..." 어레이를 풀어서 그 안에 있는 내용들 값만 붙여넣는 것이 가능
   };
 
   const handleAdd = () => {
@@ -32,10 +32,10 @@ export default function App() {
     return (
       <View
         style={{
-          width: wp(80),
-          height: wp(80) / 4,
-          backgroundColor: "#fff",
-          marginHorizontal: wp(10),
+          width: wp(90),
+          height: wp(90) / 4,
+          backgroundColor: "#FFF",
+          marginHorizontal: wp(5),
           borderRadius: 10,
           marginBottom: hp(2),
           flexDirection: "row",
@@ -46,19 +46,18 @@ export default function App() {
           style={{
             width: hp(4),
             height: hp(4),
-            backgroundColor: "#8d71fe",
+            backgroundColor: "#8D71FE",
             borderRadius: 4,
             marginHorizontal: wp(5),
             opacity: 0.4,
           }}
         />
-        <Text style={{ width: wp(50) }}>{item.text}</Text>
-        {/* wp50은 가로길이 50% */}
+        <Text style={{ width: wp(60) }}>{item.text}</Text>
         <View
           style={{
             width: hp(2),
             height: hp(2),
-            backgroundColor: "#8d71fe",
+            backgroundColor: "#8D71FE",
             borderRadius: 100,
             marginHorizontal: wp(3),
           }}
@@ -72,22 +71,22 @@ export default function App() {
         style={{
           flexDirection: "row",
           justifyContent: "space-between",
-          paddingHorizontal: wp(10),
-          paddingVertical: hp(3),
+          paddingHorizontal: wp(5),
+          paddingVertical: hp(2.5),
         }}
       >
         <Pressable onPress={null}>
-          <Text style={{ fontSize: hp(3) }}>✍</Text>
+          <Text style={{ fontSize: hp(3) }}>✍🏻</Text>
         </Pressable>
         <Pressable onPress={() => handleDelete(item.timestamp)}>
-          <Text style={{ fontSize: hp(3) }}>🗑️</Text>
+          <Text style={{ fontSize: hp(3) }}>🗑</Text>
         </Pressable>
       </View>
     );
   };
   return (
     <View style={styles.container}>
-      <KeyboardAwareScrollView>
+      <KeyboardAwareScrollView bounces={false}>
         <View
           style={{
             width: wp(100),
@@ -100,12 +99,7 @@ export default function App() {
             ✓To do list
           </Text>
         </View>
-        <View
-          style={{
-            width: wp(100),
-            height: hp(70),
-          }}
-        >
+        <View style={{ width: wp(100), height: hp(70) }}>
           <SwipeListView
             data={data}
             renderItem={renderItem}
@@ -123,7 +117,7 @@ export default function App() {
             style={{
               width: wp(60),
               marginLeft: wp(10),
-              backgroundColor: "#fff",
+              backgroundColor: "#FFF",
               height: hp(5),
               paddingLeft: wp(3),
               borderRadius: 10,
@@ -145,7 +139,6 @@ export default function App() {
           </Pressable>
         </View>
       </KeyboardAwareScrollView>
-      {/* 키보드가 적절히 올라가게 하기위한 ios 이슈*/}
       <StatusBar style="auto" />
     </View>
   );
@@ -154,6 +147,6 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#e8eaed",
+    backgroundColor: "#E8EAED",
   },
 });
